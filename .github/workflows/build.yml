@@ -14,6 +14,7 @@ jobs:
           gradle-version: 8.9
       - run: unzip -o '*.zip'
       - run: sed -i 's/minSdk = 23/minSdk = 24/' app/build.gradle.kts
+      - run: echo 'kotlin { jvmToolchain(17) }' >> app/build.gradle.kts
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
